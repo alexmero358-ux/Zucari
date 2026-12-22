@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fbeef1">
+<title>Zucari · Galletas artesanales</title>
+<meta name="description" content="Zucari, galletas artesanales: Choco Chips, Red Velvet y Cookie Oreo. Haz tu pedido o reserva para una fecha especial.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zucari · Galletas artesanales">
+<meta property="og:description" content="Choco Chips, Red Velvet y Cookie Oreo. Haz tu pedido o reserva.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:locale" content="es_EC">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+<div id="offline" class="banner" role="status" hidden>Sin conexión. Puedes seguir navegando; enviar por WhatsApp requiere internet.</div>
+
+<header class="topbar glass">
+  <a class="brand" href="#inicio" aria-label="Zucari, ir al inicio">
+    <img src="img/logo.jpg" width="56" height="56" alt="">
+    <span>Zucari</span>
+  </a>
+  <nav aria-label="Principal">
+    <a href="#inicio" data-nav="inicio">Inicio</a>
+    <a href="#reservas" data-nav="reservas">Reservas</a>
+    <a href="#pedidos" data-nav="pedidos">Pedidos</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section id="inicio" class="view" aria-labelledby="t-inicio">
+  <div class="hero glass">
+    <img class="hero-logo" src="img/logo.jpg" width="220" height="220" alt="Logo de Zucari: una Z de galleta con glaseado rosado y una cereza">
+    <div class="hero-text">
+      <p class="eyebrow">Galletas artesanales</p>
+      <h1 id="t-inicio" data-k="heroTitle">Galletas hechas con amor</h1>
+      <p class="lead" data-k="heroText">Galletas grandes, suaves y llenas de sabor. Elige tu favorita y pídela hoy.</p>
+      <div class="actions">
+        <a class="btn primary" href="#pedidos">Hacer pedido</a>
+        <a class="btn ghost" href="#reservas">Reservar</a>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Nuestras galletas</h2>
+  <div id="cookies" class="grid" aria-live="polite"></div>
+  <div id="empty" class="glass empty" hidden>
+    <p>Aún no hay galletas en el menú.</p>
+  </div>
+  <div class="addbox" id="addbox" hidden>
+    <button class="btn primary" id="addCookie" type="button">+ Agregar galleta</button>
+  </div>
+  <p class="insta">Síguenos en Instagram: <strong data-k="insta">@zucari.ec</strong></p>
+</section>
+
+<section id="reservas" class="view" aria-labelledby="t-reservas" hidden>
+  <h2 id="t-reservas" class="section-title">Reservas</h2>
+  <form id="fReserva" class="glass form" novalidate>
+    <p class="form-intro">Reserva tus galletas para una fecha especial. Los campos con * son obligatorios.</p>
+    <div class="field"><label for="r-nombre">Nombre *</label>
+      <input id="r-nombre" name="nombre" autocomplete="name" maxlength="60" required aria-describedby="r-nombre-e"><p class="err" id="r-nombre-e" role="alert"></p></div>
+    <div class="row">
+      <div class="field"><label for="r-tel">Teléfono *</label>
+        <input id="r-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="r-tel-e"><p class="err" id="r-tel-e" role="alert"></p></div>
+      <div class="field"><label for="r-cant">Cantidad de galletas *</label>
+        <input id="r-cant" name="cant" type="number" min="1" max="100" value="1" required aria-describedby="r-cant-e"><p class="err" id="r-cant-e" role="alert"></p></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="r-fecha">Fecha *</label>
+        <input id="r-fecha" name="fecha" type="date" required aria-describedby="r-fecha-e"><p class="err" id="r-fecha-e" role="alert"></p></div>
+      <div class="field"><label for="r-hora">Hora *</label>
+        <input id="r-hora" name="hora" type="time" required aria-describedby="r-hora-e"><p class="err" id="r-hora-e" role="alert"></p></div>
+    </div>
+    <div class="field"><label for="r-sabor">Galleta preferida</label>
+      <select id="r-sabor" name="sabor" class="cookieSelect"></select></div>
+    <div class="field"><label for="r-notas">Notas (opcional)</label>
+      <textarea id="r-notas" name="notas" rows="3" maxlength="300"></textarea></div>
+    <button class="btn primary block" type="submit">Preparar reserva</button>
+    <div class="result" id="rReserva" role="status" tabindex="-1" hidden></div>
+  </form>
+</section>
+
+<section id="pedidos" class="view" aria-labelledby="t-pedidos" hidden>
+  <h2 id="t-pedidos" class="section-title">Pedidos</h2>
+  <form id="fPedido" class="glass form" novalidate>
+    <fieldset>
+      <legend>1. Elige tus galletas</legend>
+      <div id="orderItems"></div>
+      <p class="total" id="total" aria-live="polite">Total: 0 galletas</p>
+      <p class="err" id="items-e" role="alert"></p>
+    </fieldset>
+    <fieldset>
+      <legend>2. Tus datos</legend>
+      <div class="field"><label for="p-nombre">Nombre *</label>
+        <input id="p-nombre" name="nombre" autocomplete="name" maxlength="60" required aria-describedby="p-nombre-e"><p class="err" id="p-nombre-e" role="alert"></p></div>
+      <div class="row">
+        <div class="field"><label for="p-tel">Teléfono *</label>
+          <input id="p-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="p-tel-e"><p class="err" id="p-tel-e" role="alert"></p></div>
+        <div class="field"><label for="p-entrega">Entrega</label>
+          <select id="p-entrega" name="entrega"><option value="Retiro en tienda">Retiro en tienda</option><option value="Domicilio">Domicilio</option></select></div>
+      </div>
+      <div class="field" id="dirField" hidden><label for="p-dir">Dirección de entrega *</label>
+        <input id="p-dir" name="dir" autocomplete="street-address" maxlength="150" aria-describedby="p-dir-e"><p class="err" id="p-dir-e" role="alert"></p></div>
+      <div class="field"><label for="p-notas">Notas (opcional)</label>
+        <textarea id="p-notas" name="notas" rows="2" maxlength="300"></textarea></div>
+    </fieldset>
+    <button class="btn primary block" type="submit">Preparar pedido</button>
+    <div class="result" id="rPedido" role="status" tabindex="-1" hidden></div>
+  </form>
+</section>
+</main>
+
+<footer class="footer">
+  <p>© 2025 Zucari · <span data-footer-insta>@zucari.ec</span></p>
+  <p><button class="linklike" id="toggleEdit" type="button" aria-pressed="false">Modo editor</button></p>
+</footer>
+
+<div id="toast" class="toast glass" role="status" aria-live="polite" hidden></div>
+<script src="app.js" defer></script>
+</body>
+</html>
